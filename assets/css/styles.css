@@ -1,0 +1,354 @@
+:root {
+  --text: rgba(255, 255, 255, 0.95);
+  --muted: rgba(255, 255, 255, 0.82);
+  --soft: rgba(255, 255, 255, 0.68);
+  --line: rgba(255, 255, 255, 0.88);
+  --button: rgba(255, 255, 255, 0.08);
+  --button-border: rgba(255, 255, 255, 0.7);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  background: #111;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body.home-page {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.18) 45%, rgba(0, 0, 0, 0.42) 100%),
+    url("../images/Frame 3300.jpg") center center / 100% 100% no-repeat,
+    #111;
+}
+
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: max(100vh, 1168px);
+  padding: 24px 34px 26px;
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 32%, rgba(255, 255, 255, 0.1), transparent 33%),
+    radial-gradient(circle at 80% 50%, rgba(255, 255, 255, 0.08), transparent 45%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.3));
+  pointer-events: none;
+}
+
+.topbar,
+.hero,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  color: var(--text);
+}
+
+.brand-logo {
+  display: block;
+  width: 160px;
+  max-width: 100%;
+  height: auto;
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin: 4px 0;
+  border-radius: 999px;
+  background: currentColor;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.primary-nav {
+  margin-left: auto;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 44px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 21px;
+  font-weight: 400;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+nav a.active {
+  color: var(--text);
+}
+
+nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(100vh - 140px);
+  padding: 36px 38px 0 18px;
+}
+
+.frame-wrap {
+  position: relative;
+  width: min(47vw, 690px);
+  height: min(78vh, 860px);
+  flex: 0 0 auto;
+}
+
+.frame-wrap::after {
+  content: "";
+  position: absolute;
+  left: 72px;
+  bottom: 88px;
+  width: min(380px, 58%);
+  height: 96px;
+  background: radial-gradient(ellipse at center, rgba(24, 24, 24, 0.84) 0%, rgba(24, 24, 24, 0.62) 52%, rgba(24, 24, 24, 0) 100%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.frame-box {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(255, 255, 255, 0.86);
+  z-index: 1;
+}
+
+.frame-label {
+  position: absolute;
+  left: 28px;
+  bottom: -42px;
+  color: rgba(255, 255, 255, 0.78);
+  letter-spacing: 11px;
+  font-size: 18px;
+  font-weight: 300;
+  z-index: 2;
+}
+
+.copy {
+  width: min(48vw, 640px);
+  text-align: center;
+  transform: translateX(-42px);
+}
+
+.copy h1 {
+  font-size: clamp(38px, 4.1vw, 58px);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 28px;
+}
+
+.copy p {
+  max-width: 520px;
+  margin: 0 auto 52px;
+  color: var(--muted);
+  font-size: clamp(18px, 1.7vw, 25px);
+  line-height: 1.38;
+  font-weight: 300;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 240px;
+  height: 74px;
+  border: 1px solid var(--button-border);
+  color: var(--text);
+  background: var(--button);
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 400;
+  backdrop-filter: blur(1px);
+}
+
+.footer {
+  position: relative;
+  margin-top: auto;
+  padding-top: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--soft);
+}
+
+.socials svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.copyright {
+  font-size: 15px;
+  color: var(--soft);
+}
+
+@media (max-width: 980px) {
+  .page {
+    padding: 22px 20px 30px;
+    min-height: 100vh;
+  }
+
+  .topbar {
+    align-items: center;
+    gap: 16px;
+  }
+
+  .brand {
+    margin-right: auto;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .primary-nav {
+    width: 100%;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    margin-left: 0;
+    transition: max-height 0.3s ease, opacity 0.25s ease;
+  }
+
+  .topbar.menu-open .primary-nav {
+    max-height: 320px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .topbar.menu-open .menu-toggle span:nth-child(1) {
+    transform: translateY(10px) rotate(45deg);
+  }
+
+  .topbar.menu-open .menu-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .topbar.menu-open .menu-toggle span:nth-child(3) {
+    transform: translateY(-10px) rotate(-45deg);
+  }
+
+  nav ul {
+    gap: 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(8, 8, 8, 0.88);
+    backdrop-filter: blur(10px);
+  }
+
+  nav a {
+    font-size: 18px;
+    display: inline-block;
+  }
+
+  .hero {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 68px;
+    min-height: auto;
+    padding: 46px 0 150px;
+  }
+
+  .frame-wrap {
+    width: min(88vw, 520px);
+    height: min(78vh, 720px);
+  }
+
+  .frame-wrap::after {
+    left: 48px;
+    bottom: 70px;
+    width: min(300px, 62%);
+    height: 78px;
+  }
+
+  .frame-label {
+    left: 12px;
+    bottom: -34px;
+    font-size: 14px;
+    letter-spacing: 7px;
+  }
+
+  .copy {
+    width: min(100%, 620px);
+    transform: none;
+  }
+
+  .copy p {
+    font-size: 21px;
+    margin-bottom: 36px;
+  }
+
+  .cta {
+    width: 220px;
+    height: 66px;
+  }
+
+}
+

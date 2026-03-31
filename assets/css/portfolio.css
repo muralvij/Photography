@@ -1,0 +1,962 @@
+:root {
+  --portfolio-text: rgba(255, 255, 255, 0.96);
+  --portfolio-muted: rgba(255, 255, 255, 0.82);
+  --portfolio-soft: rgba(255, 255, 255, 0.68);
+  --portfolio-line: rgba(255, 255, 255, 0.72);
+  --portfolio-accent: #a8db69;
+  --portfolio-sand: #ea9b77;
+}
+
+body.portfolio-page {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.88) 0%, rgba(18, 18, 18, 0.76) 40%, rgba(87, 87, 87, 0.88) 100%);
+}
+
+body.portfolio-page .page {
+  min-height: max(100vh, 1110px);
+  padding: 24px 34px 26px;
+}
+
+body.wedding-page .page {
+  min-height: max(100vh, 1240px);
+}
+
+body.portfolio-page .topbar {
+  padding: 0;
+}
+
+body.portfolio-page .brand-logo {
+  width: 160px;
+}
+
+body.portfolio-page nav ul {
+  gap: 44px;
+}
+
+body.portfolio-page nav a {
+  font-size: 21px;
+  color: var(--portfolio-muted);
+  padding-bottom: 8px;
+}
+
+body.portfolio-page .portfolio-main {
+  padding-top: 18px;
+}
+
+.portfolio-filters {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+  margin: 0 0 56px 18px;
+}
+
+.portfolio-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  text-decoration: none;
+  color: var(--portfolio-muted);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  padding: 6px 15px;
+  cursor: pointer;
+}
+
+.portfolio-filter.active {
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.portfolio-grid-shell {
+  position: relative;
+  margin-left: 0;
+  min-height: 820px;
+}
+
+.portfolio-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 22px 18px 49px;
+}
+
+.portfolio-heading-row h1 {
+  color: var(--portfolio-text);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.portfolio-accent--left {
+  position: absolute;
+  left: 10px;
+  top: 184px;
+  width: 28px;
+  height: 392px;
+  background: linear-gradient(180deg, #de8c64 0%, #ea9b77 100%);
+}
+
+.portfolio-accent--left::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: -8px;
+  width: 11px;
+  height: calc(100% - 6px);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+}
+
+.portfolio-accent--top {
+  position: absolute;
+  left: clamp(420px, 42vw, 540px);
+  right: 112px;
+  top: 116px;
+  height: 24px;
+  background: var(--portfolio-accent);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.portfolio-accent--top::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 3px;
+  right: 16px;
+  bottom: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.95fr 0.82fr 0.72fr;
+  grid-template-rows: 190px 118px;
+  gap: 16px 18px;
+  padding: 154px 18px 0 72px;
+  grid-auto-flow: dense;
+}
+
+.portfolio-grid--wedding {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 112px;
+  gap: 16px 18px;
+  padding: 154px 18px 0 72px;
+  grid-auto-flow: dense;
+}
+
+.portfolio-item {
+  margin: 0;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.portfolio-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portfolio-item--wide {
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+.portfolio-item--tall {
+  grid-row: span 2;
+}
+
+.portfolio-item--crop-top img {
+  object-position: center 20%;
+}
+
+.portfolio-item--crop-bottom img {
+  object-position: center 76%;
+}
+
+.portfolio-item--landscape img {
+  object-position: center center;
+}
+
+.portfolio-grid--base .portfolio-item:nth-child(1) {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.portfolio-grid--base .portfolio-item:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.portfolio-grid--base .portfolio-item:nth-child(3) {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.portfolio-grid--base .portfolio-item:nth-child(4) {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+}
+
+.portfolio-grid--base .portfolio-item:nth-child(5) {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.portfolio-grid--base .portfolio-item:nth-child(6) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.portfolio-grid--base .portfolio-item:nth-child(7) {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.portfolio-grid--wedding .wedding-item--wide {
+  grid-column: span 2;
+}
+
+.portfolio-grid--wedding .wedding-item--tall {
+  grid-row: span 2;
+}
+
+.portfolio-grid--wedding .wedding-item:nth-child(1) {
+  grid-column: 1 / span 2;
+  grid-row: 1;
+}
+
+.portfolio-grid--wedding .wedding-item:nth-child(2) {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+.portfolio-grid--wedding .wedding-item:nth-child(3) {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+}
+
+.portfolio-grid--wedding .wedding-item:nth-child(4) {
+  grid-column: 1 / span 2;
+  grid-row: 2;
+}
+
+.portfolio-grid--wedding .wedding-item:nth-child(5) {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.portfolio-grid--wedding .wedding-item:nth-child(6) {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.portfolio-grid--wedding .wedding-item:nth-child(7) {
+  grid-column: 3;
+  grid-row: 3;
+}
+
+.portfolio-grid--wedding .wedding-item:nth-child(8) {
+  grid-column: 4;
+  grid-row: 3;
+}
+
+.portfolio-grid--wedding .wedding-item:nth-child(9) {
+  grid-column: 1 / span 2;
+  grid-row: 4;
+}
+
+.portfolio-grid--wedding .wedding-item:nth-child(10) {
+  grid-column: 3;
+  grid-row: 4;
+}
+
+.portfolio-grid--wedding .wedding-item:nth-child(11) {
+  grid-column: 4;
+  grid-row: 4;
+}
+
+.portfolio-grid--wedding .wedding-item:nth-child(12) {
+  grid-column: 1;
+  grid-row: 5;
+}
+
+.portfolio-item[hidden] {
+  display: none;
+}
+
+body.wedding-page .portfolio-main {
+  padding-top: 18px;
+}
+
+body.wedding-page .wedding-section {
+  position: relative;
+  min-height: 460px;
+  margin-bottom: 20px;
+}
+
+body.wedding-page .wedding-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 148px;
+  gap: 16px 18px;
+  padding: 154px 18px 0 72px;
+  grid-auto-flow: dense;
+}
+
+body.wedding-page .wedding-card {
+  margin: 0;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+body.wedding-page .wedding-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.wedding-page .wedding-card--wide {
+  grid-column: span 2;
+}
+
+body.wedding-page .wedding-card--tall {
+  grid-row: span 2;
+}
+
+body.wedding-page .wedding-grid > .wedding-card:nth-child(1) {
+  grid-column: 1 / span 2;
+  grid-row: 1;
+}
+
+body.wedding-page .wedding-grid > .wedding-card:nth-child(2) {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+body.wedding-page .wedding-grid > .wedding-card:nth-child(3) {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+}
+
+body.wedding-page .wedding-grid > .wedding-card:nth-child(4) {
+  grid-column: 1 / span 2;
+  grid-row: 2;
+}
+
+body.wedding-page .wedding-grid > .wedding-card:nth-child(5) {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+body.wedding-page .wedding-grid > .wedding-card:nth-child(6) {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+body.wedding-page .wedding-grid > .wedding-card:nth-child(7) {
+  grid-column: 3;
+  grid-row: 3;
+}
+
+body.wedding-page .wedding-grid > .wedding-card:nth-child(8) {
+  grid-column: 4;
+  grid-row: 3;
+}
+
+body.portfolio-page .footer,
+body.wedding-page .footer,
+body.portraits-page .footer,
+body.fashion-page .footer,
+body.travel-page .footer {
+  padding-top: 36px;
+}
+
+body.wedding-page .wedding-spacer {
+  height: 128px;
+}
+
+body.portraits-page .page {
+  min-height: max(100vh, 1640px);
+}
+
+body.portraits-page .portfolio-main {
+  padding-top: 18px;
+}
+
+body.portraits-page .portrait-section {
+  position: relative;
+  min-height: 640px;
+  margin-bottom: 34px;
+}
+
+body.portraits-page .portrait-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 188px;
+  gap: 16px 18px;
+  padding: 154px 18px 0 72px;
+  grid-auto-flow: dense;
+}
+
+body.portraits-page .portrait-card {
+  margin: 0;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+body.portraits-page .portrait-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.portraits-page .portrait-card--wide {
+  grid-column: span 2;
+}
+
+body.portraits-page .portrait-card--tall {
+  grid-row: span 2;
+}
+
+body.portraits-page .portrait-grid > .portrait-card:nth-child(1) {
+  grid-column: 1 / span 2;
+  grid-row: 1;
+}
+
+body.portraits-page .portrait-grid > .portrait-card:nth-child(2) {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+body.portraits-page .portrait-grid > .portrait-card:nth-child(3) {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+}
+
+body.portraits-page .portrait-grid > .portrait-card:nth-child(4) {
+  grid-column: 1 / span 2;
+  grid-row: 2;
+}
+
+body.portraits-page .portrait-grid > .portrait-card:nth-child(5) {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+body.portraits-page .portrait-grid > .portrait-card:nth-child(6) {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+body.portraits-page .portrait-grid > .portrait-card:nth-child(7) {
+  grid-column: 3;
+  grid-row: 3;
+}
+
+body.portraits-page .portrait-grid > .portrait-card:nth-child(8) {
+  grid-column: 4;
+  grid-row: 3;
+}
+
+body.portraits-page .portrait-spacer {
+  height: 180px;
+}
+
+body.fashion-page .page {
+  min-height: max(100vh, 1680px);
+}
+
+body.fashion-page .portfolio-main {
+  padding-top: 18px;
+}
+
+body.fashion-page .fashion-section {
+  position: relative;
+  min-height: 560px;
+  margin-bottom: 28px;
+}
+
+body.fashion-page .fashion-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 150px;
+  gap: 16px 18px;
+  padding: 154px 18px 0 72px;
+  grid-auto-flow: dense;
+}
+
+body.fashion-page .fashion-card {
+  margin: 0;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+body.fashion-page .fashion-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.fashion-page .fashion-card--wide {
+  grid-column: span 2;
+}
+
+body.fashion-page .fashion-card--tall {
+  grid-row: span 2;
+}
+
+body.fashion-page .fashion-grid > .fashion-card:nth-child(1) {
+  grid-column: 1 / span 2;
+  grid-row: 1;
+}
+
+body.fashion-page .fashion-grid > .fashion-card:nth-child(2) {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+body.fashion-page .fashion-grid > .fashion-card:nth-child(3) {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+}
+
+body.fashion-page .fashion-grid > .fashion-card:nth-child(4) {
+  grid-column: 1 / span 2;
+  grid-row: 2;
+}
+
+body.fashion-page .fashion-grid > .fashion-card:nth-child(5) {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+body.fashion-page .fashion-grid > .fashion-card:nth-child(6) {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+body.fashion-page .fashion-grid > .fashion-card:nth-child(7) {
+  grid-column: 3;
+  grid-row: 3;
+}
+
+body.fashion-page .fashion-grid > .fashion-card:nth-child(8) {
+  grid-column: 4;
+  grid-row: 3;
+}
+
+body.fashion-page .fashion-spacer {
+  height: 160px;
+}
+
+body.travel-page .page {
+  min-height: max(100vh, 1680px);
+}
+
+body.travel-page .portfolio-main {
+  padding-top: 18px;
+}
+
+body.travel-page .travel-section {
+  position: relative;
+  min-height: 560px;
+  margin-bottom: 28px;
+}
+
+body.travel-page .travel-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 148px;
+  gap: 16px 18px;
+  padding: 154px 18px 0 72px;
+  grid-auto-flow: dense;
+}
+
+body.travel-page .travel-card {
+  margin: 0;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+body.travel-page .travel-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.travel-page .travel-card--wide {
+  grid-column: span 2;
+}
+
+body.travel-page .travel-card--tall {
+  grid-row: span 2;
+}
+
+body.travel-page .travel-grid > .travel-card:nth-child(1) {
+  grid-column: 1 / span 2;
+  grid-row: 1;
+}
+
+body.travel-page .travel-grid > .travel-card:nth-child(2) {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+body.travel-page .travel-grid > .travel-card:nth-child(3) {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+}
+
+body.travel-page .travel-grid > .travel-card:nth-child(4) {
+  grid-column: 1 / span 2;
+  grid-row: 2;
+}
+
+body.travel-page .travel-grid > .travel-card:nth-child(5) {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+body.travel-page .travel-grid > .travel-card:nth-child(6) {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+body.travel-page .travel-grid > .travel-card:nth-child(7) {
+  grid-column: 3;
+  grid-row: 3;
+}
+
+body.travel-page .travel-grid > .travel-card:nth-child(8) {
+  grid-column: 4;
+  grid-row: 3;
+}
+
+body.travel-page .travel-spacer {
+  height: 160px;
+}
+
+body.portfolio-page .socials {
+  gap: 16px;
+}
+
+body.portfolio-page .copyright {
+  font-size: 15px;
+}
+
+@media (min-width: 1400px) {
+  body.portfolio-page .page {
+    padding-left: 34px;
+    padding-right: 34px;
+  }
+
+  body.wedding-page .page {
+    padding-left: 34px;
+    padding-right: 34px;
+  }
+
+  .portfolio-filters {
+    gap: 38px;
+    margin-left: 18px;
+    margin-bottom: 56px;
+  }
+
+  .portfolio-filter {
+    font-size: 17px;
+    padding: 6px 15px;
+  }
+
+  .portfolio-grid-shell {
+    margin-left: 0;
+    min-height: 820px;
+  }
+
+  .portfolio-heading-row {
+    margin-left: 49px;
+    margin-bottom: 18px;
+  }
+
+  .portfolio-heading-row h1 {
+    font-size: 16px;
+  }
+
+  .portfolio-grid {
+    grid-template-rows: 190px 118px;
+    gap: 16px 18px;
+    padding-left: 72px;
+    padding-top: 154px;
+  }
+
+  .portfolio-grid--wedding {
+    grid-auto-rows: 112px;
+    gap: 16px 18px;
+    padding-left: 72px;
+    padding-top: 154px;
+  }
+
+  body.wedding-page .wedding-grid {
+    grid-auto-rows: 148px;
+    gap: 16px 18px;
+    padding-left: 72px;
+    padding-right: 18px;
+    padding-top: 154px;
+  }
+
+  body.portraits-page .page {
+    padding-left: 34px;
+    padding-right: 34px;
+  }
+
+  body.fashion-page .page {
+    padding-left: 34px;
+    padding-right: 34px;
+  }
+
+  body.travel-page .page {
+    padding-left: 34px;
+    padding-right: 34px;
+  }
+
+  body.portraits-page .portrait-grid {
+    grid-auto-rows: 188px;
+    gap: 16px 18px;
+    padding-left: 72px;
+    padding-right: 18px;
+    padding-top: 154px;
+  }
+
+  body.fashion-page .fashion-grid {
+    grid-auto-rows: 150px;
+    gap: 16px 18px;
+    padding-left: 72px;
+    padding-right: 18px;
+    padding-top: 154px;
+  }
+
+  body.travel-page .travel-grid {
+    grid-auto-rows: 148px;
+    gap: 16px 18px;
+    padding-left: 72px;
+    padding-right: 18px;
+    padding-top: 154px;
+  }
+}
+
+@media (max-width: 1100px) {
+  body.portfolio-page .page {
+    padding: 18px 16px 24px;
+  }
+
+  .portfolio-filters {
+    gap: 26px;
+    flex-wrap: wrap;
+    margin-left: 18px;
+    margin-bottom: 42px;
+  }
+
+  .portfolio-grid-shell {
+    margin-left: 12px;
+    min-height: 760px;
+  }
+
+  .portfolio-accent--left {
+    display: block;
+    left: 0;
+    top: 172px;
+    width: 22px;
+    height: 310px;
+  }
+
+  .portfolio-accent--left::before {
+    left: 5px;
+    top: -7px;
+    width: 9px;
+    height: calc(100% - 4px);
+  }
+
+  .portfolio-accent--top {
+    display: block;
+    left: clamp(220px, 44vw, 360px);
+    right: 44px;
+    top: 120px;
+    height: 20px;
+  }
+
+  .portfolio-accent--top::before {
+    left: -6px;
+    top: 3px;
+    right: 10px;
+    bottom: 3px;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 180px;
+    padding-left: 28px;
+    padding-right: 8px;
+  }
+
+  .portfolio-grid--wedding {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 180px;
+    padding-left: 28px;
+    padding-right: 8px;
+  }
+
+  body.wedding-page .wedding-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 180px;
+    padding-left: 28px;
+    padding-right: 8px;
+  }
+
+  .portfolio-grid--base .portfolio-item:nth-child(n),
+  .portfolio-grid--wedding .wedding-item:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  body.wedding-page .wedding-grid > .wedding-card:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  body.portraits-page .portrait-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 212px;
+    padding-left: 28px;
+    padding-right: 8px;
+  }
+
+  body.portraits-page .portrait-grid > .portrait-card:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  body.fashion-page .fashion-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 180px;
+    padding-left: 28px;
+    padding-right: 8px;
+  }
+
+  body.travel-page .travel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 180px;
+    padding-left: 28px;
+    padding-right: 8px;
+  }
+
+  body.fashion-page .fashion-grid > .fashion-card:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  body.travel-page .travel-grid > .travel-card:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+}
+
+@media (max-width: 720px) {
+  body.portfolio-page .topbar {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  body.portfolio-page nav ul {
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .portfolio-filters {
+    gap: 14px;
+    margin-left: 4px;
+  }
+
+  .portfolio-grid-shell {
+    min-height: 0;
+    margin-left: 0;
+  }
+
+  .portfolio-accent--left {
+    left: 2px;
+    top: 150px;
+    width: 16px;
+    height: 220px;
+  }
+
+  .portfolio-accent--left::before {
+    left: 4px;
+    top: -6px;
+    width: 6px;
+  }
+
+  .portfolio-accent--top {
+    left: 96px;
+    right: 12px;
+    top: 106px;
+    height: 14px;
+  }
+
+  .portfolio-accent--top::before {
+    left: -4px;
+    top: 2px;
+    right: 6px;
+    bottom: 2px;
+  }
+
+  .portfolio-filter {
+    font-size: 15px;
+    padding: 7px 12px;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 220px;
+    padding-left: 30px;
+  }
+
+  .portfolio-grid--wedding {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 220px;
+    padding-left: 30px;
+  }
+
+  body.wedding-page .wedding-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 220px;
+    padding-left: 30px;
+  }
+
+  body.portraits-page .portrait-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 256px;
+    padding-left: 30px;
+  }
+
+  body.fashion-page .fashion-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 240px;
+    padding-left: 30px;
+  }
+
+  body.travel-page .travel-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 240px;
+    padding-left: 30px;
+  }
+}
+

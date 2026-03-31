@@ -1,0 +1,206 @@
+.about-page {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.82) 0%, rgba(54, 54, 54, 0.48) 58%, rgba(124, 124, 124, 0.38) 100%),
+    #111;
+}
+
+.about-page .page {
+  min-height: 100vh;
+}
+
+.about-page .page::before {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.08)),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(255, 255, 255, 0.06));
+}
+
+.about-main {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 210px);
+  max-width: 1580px;
+  margin: 34px auto 0;
+  padding: 0 34px 170px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 260px minmax(520px, 1fr) 430px;
+  align-items: start;
+  gap: 72px;
+}
+
+.about-photo {
+  position: relative;
+}
+
+.about-photo-left {
+  width: 260px;
+  height: 420px;
+  margin-top: 118px;
+}
+
+.about-photo-left-image {
+  position: absolute;
+  left: 0;
+  top: 22px;
+  width: 220px;
+  height: 330px;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.18)),
+    url("../images/Frame 3308 (1).jpg") center center / cover no-repeat;
+  filter: grayscale(1);
+}
+
+.about-photo-frame {
+  position: absolute;
+  left: 28px;
+  top: 0;
+  width: 180px;
+  height: 380px;
+  border: 1px solid rgba(0, 0, 0, 0.42);
+}
+
+.about-copy {
+  max-width: 760px;
+  padding-top: 56px;
+}
+
+.about-copy h1 {
+  margin-bottom: 28px;
+  text-align: right;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.about-copy p {
+  font-size: clamp(25px, 1.9vw, 31px);
+  line-height: 1.42;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.about-photo-right {
+  width: 430px;
+  height: 430px;
+  margin-top: 0;
+}
+
+.about-photo-right-image {
+  position: absolute;
+  left: 26px;
+  top: 26px;
+  width: 350px;
+  height: 350px;
+  background: url("../images/Rectangle 307.jpg") center center / cover no-repeat;
+  border: 24px solid rgba(255, 255, 255, 0.96);
+  z-index: 2;
+}
+
+.about-photo-stack {
+  position: absolute;
+  right: 10px;
+  top: 82px;
+  width: 250px;
+  height: 320px;
+  background: rgba(255, 255, 255, 0.88);
+  z-index: -1;
+}
+
+.about-summary {
+  margin-top: 52px;
+  max-width: 1450px;
+  font-size: clamp(22px, 1.55vw, 26px);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+@media (max-width: 1100px) {
+  .about-main {
+    padding: 0 12px 150px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .about-copy {
+    max-width: 760px;
+    padding-top: 0;
+  }
+
+  .about-photo-left,
+  .about-photo-right {
+    justify-self: center;
+    margin-top: 0;
+  }
+
+  .about-copy h1 {
+    text-align: center;
+  }
+
+  .about-summary {
+    margin-top: 42px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 980px) {
+  .about-main {
+    min-height: auto;
+    margin-top: 34px;
+    padding: 0 0 140px;
+  }
+
+  .about-copy h1 {
+    font-size: 20px;
+  }
+
+  .about-copy p {
+    font-size: 19px;
+  }
+
+  .about-photo-left {
+    width: min(52vw, 220px);
+    height: min(82vw, 320px);
+  }
+
+  .about-photo-left-image {
+    width: calc(100% - 30px);
+    height: calc(100% - 58px);
+  }
+
+  .about-photo-frame {
+    left: 18px;
+    width: calc(100% - 44px);
+    height: 100%;
+  }
+
+  .about-photo-right {
+    width: min(70vw, 320px);
+    height: min(70vw, 320px);
+  }
+
+  .about-photo-right-image {
+    left: 18px;
+    top: 18px;
+    width: calc(100% - 52px);
+    height: calc(100% - 52px);
+    border-width: 16px;
+  }
+
+  .about-photo-stack {
+    right: 6px;
+    top: 44px;
+    width: 62%;
+    height: calc(100% - 86px);
+  }
+
+  .about-summary {
+    font-size: 17px;
+  }
+}
+
